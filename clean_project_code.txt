@@ -1,0 +1,1272 @@
+﻿
+--- FILE: C:\Users\roman\Downloads\library-frontend\.gitignore ---
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\eslint.config.mjs ---
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\next-env.d.ts ---
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+import "./.next/dev/types/routes.d.ts";
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\next.config.ts ---
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+export default nextConfig;
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\package.json ---
+{
+  "name": "library-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.16",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "next": "16.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.23",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5"
+  }
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\postcss.config.js ---
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\README.md ---
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\tailwind.config.js ---
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\tsconfig.json ---
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\globals.css ---
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/*  */
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\layout.tsx ---
+import "./globals.css";
+import { AuthProvider } from "@/context/AuthContext";
+import AppShell from "@/components/layout/AppShell";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="uk">
+      <body>
+        <AuthProvider>
+          <AppShell>{children}</AppShell>
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\page.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type Book = {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  cover: string;
+};
+
+const MOCK_BOOKS: Book[] = [
+  {
+    id: 1,
+    title: "Clean Code",
+    author: "Robert Martin",
+    year: 2008,
+    cover: "https://m.media-amazon.com/images/I/41-sN-mzwKL.jpg",
+  },
+  {
+    id: 2,
+    title: "The Pragmatic Programmer",
+    author: "Andrew Hunt",
+    year: 1999,
+    cover: "https://m.media-amazon.com/images/I/51A5z4s7x-L.jpg",
+  },
+  {
+    id: 3,
+    title: "Clean Architecture",
+    author: "Robert Martin",
+    year: 2017,
+    cover: "https://m.media-amazon.com/images/I/41jEbK-jG+L.jpg",
+  },
+];
+
+export default function HomePage() {
+  const { user } = useAuth();
+  const [books, setBooks] = useState<Book[]>([]);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    setBooks(MOCK_BOOKS);
+  }, []);
+
+  const filtered = books.filter((b) =>
+    b.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div style={{ padding: 24 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
+        <h1 style={{ fontSize: 28, fontWeight: "bold" }}>РљР°С‚Р°Р»РѕРі РєРЅРёР¶РѕРє</h1>
+
+        {user?.role === "ADMIN" && (
+          <Link
+            href="/admin"
+            style={{
+              background: "#2563eb",
+              color: "white",
+              padding: "8px 16px",
+              borderRadius: 8,
+              textDecoration: "none",
+            }}
+          >
+            Р”РѕРґР°С‚Рё
+          </Link>
+        )}
+      </div>
+
+      <input
+        style={{
+          width: 300,
+          padding: 8,
+          borderRadius: 6,
+          border: "1px solid #ccc",
+          marginBottom: 20,
+        }}
+        placeholder="РџРѕС€СѓРє..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+          gap: 20,
+        }}
+      >
+        {filtered.map((book) => (
+          <Link
+            key={book.id}
+            href={`/books/${book.id}`}
+            style={{
+              border: "1px solid #ddd",
+              borderRadius: 8,
+              padding: 12,
+              textDecoration: "none",
+              color: "black",
+            }}
+          >
+            <img
+              src={book.cover}
+              style={{ width: "100%", height: 250, objectFit: "cover" }}
+            />
+            <h3 style={{ marginTop: 10 }}>{book.title}</h3>
+            <p>{book.author}</p>
+            <p>{book.year}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\providers.tsx ---
+"use client";
+
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "@/lib/queryClient";
+
+export default function Providers({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <QueryClientProvider client={queryClient}>
+      {children}
+    </QueryClientProvider>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\admin\page.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { requireAdmin } from "@/lib/auth";
+
+export default function AdminPage() {
+  const { user } = useAuth();
+  requireAdmin(user);
+
+  return <div>РђРґРјС–РЅ РїР°РЅРµР»СЊ</div>;
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\auth\login\layout.tsx ---
+export default function AuthLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="w-full max-w-md p-6 bg-white rounded-xl shadow-lg">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\auth\login\page.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+export default function LoginPage() {
+  const { login } = useAuth();
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+
+  const handleLogin = () => {
+    login(email);
+    router.push("/");
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="w-96 space-y-4">
+        <h1 className="text-2xl font-bold">Login</h1>
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full border p-2"
+        />
+
+        <button
+          onClick={handleLogin}
+          className="w-full bg-black text-white p-2"
+        >
+          РЈРІС–Р№С‚Рё
+        </button>
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\auth\register\page.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+export default function RegisterPage() {
+  const { login } = useAuth();
+  const router = useRouter();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  return (
+    <div className="w-full max-w-md bg-white p-8 rounded-xl shadow">
+      <h1 className="text-2xl font-bold mb-6 text-center">Р РµС”СЃС‚СЂР°С†С–СЏ</h1>
+
+      <form
+        className="space-y-4"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          // fake register = fake login
+          await login(email, password);
+          router.push("/");
+        }}
+      >
+        <input
+          className="w-full border rounded p-2"
+          placeholder="Р†РјКјСЏ"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+
+        <input
+          className="w-full border rounded p-2"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+
+        <input
+          type="password"
+          className="w-full border rounded p-2"
+          placeholder="РџР°СЂРѕР»СЊ"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <button className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+          РЎС‚РІРѕСЂРёС‚Рё Р°РєР°СѓРЅС‚
+        </button>
+      </form>
+
+      <p className="text-sm text-center mt-4 text-gray-500">
+        Р’Р¶Рµ С” Р°РєР°СѓРЅС‚?{" "}
+        <a href="/auth/login" className="text-blue-600">
+          РЈРІС–Р№С‚Рё
+        </a>
+      </p>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\books\[id]\page.tsx ---
+import { BOOKS } from "@/data/books";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+
+export default async function BookPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const bookId = Number(id);
+
+  if (Number.isNaN(bookId)) notFound();
+
+  const book = BOOKS.find((b) => b.id === bookId);
+  if (!book) notFound();
+
+  return (
+    <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+      {/* LEFT COLUMN */}
+      <div className="space-y-6">
+        {/* Cover */}
+        <div className="border rounded-xl p-6 flex justify-center bg-white">
+          <div className="w-48 h-64 bg-blue-100 flex items-center justify-center rounded-lg text-sm text-blue-600 text-center">
+            {book.title}
+          </div>
+        </div>
+
+        {/* Actions */}
+        <div className="flex gap-3">
+          <button className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+            Р§РёС‚Р°С‚Рё РєРЅРёРіСѓ
+          </button>
+          <button className="border px-3 rounded-lg">в™Ў</button>
+          <button className="border px-3 rounded-lg">рџ”–</button>
+        </div>
+
+        {/* Details */}
+        <div className="border rounded-xl p-4 bg-white space-y-2 text-sm">
+          <h3 className="font-semibold">Р”РµС‚Р°Р»С– РєРЅРёРіРё</h3>
+          <div>РђРІС‚РѕСЂ: {book.author}</div>
+          <div>Р С–Рє: {book.year}</div>
+          <div className="flex gap-2">
+            РўРёРї:
+            <span className="px-2 py-0.5 bg-blue-100 text-blue-600 rounded text-xs">
+              PDF
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT COLUMN */}
+      <div className="md:col-span-2 space-y-6">
+        <Link href="/" className="text-sm text-blue-600 hover:underline">
+          в†ђ РќР°Р·Р°Рґ РґРѕ РєР°С‚Р°Р»РѕРіСѓ
+        </Link>
+
+        <div>
+          <h1 className="text-3xl font-bold">{book.title}</h1>
+          <p className="text-gray-600 mt-1">
+            РђРІС‚РѕСЂ: {book.author}
+          </p>
+        </div>
+
+        <div className="border rounded-xl p-6 bg-white space-y-3">
+          <h2 className="font-semibold text-lg">РћРїРёСЃ</h2>
+          <p className="text-gray-700 leading-relaxed">
+            {book.description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {book.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-3 py-1 text-sm border rounded-full bg-gray-50"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\app\profile\page.tsx ---
+"use client";
+
+import { useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { getFavoriteBooks } from "@/services/books.service";
+import { Book } from "@/types/book";
+import BookCard from "@/components/books/BookCard";
+import { deleteBook } from "@/services/books.service";
+
+export default function ProfilePage() {
+  const { user, isLoading: authLoading } = useAuth();
+  const [favorites, setFavorites] = useState<Book[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      setIsLoading(true);
+      getFavoriteBooks()
+        .then(setFavorites)
+        .catch((err) => {
+          console.error("РџРѕРјРёР»РєР° Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РѕР±СЂР°РЅРёС…:", err);
+          setError("РќРµ РІРґР°Р»РѕСЃСЏ Р·Р°РІР°РЅС‚Р°Р¶РёС‚Рё РѕР±СЂР°РЅС– РєРЅРёР¶РєРё");
+        })
+        .finally(() => setIsLoading(false));
+    }
+  }, [user]);
+
+  if (authLoading) {
+    return <div className="p-6">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ...</div>;
+  }
+
+  if (!user) {
+    return (
+      <div className="p-6">
+        <h1 className="text-2xl font-bold mb-4">РџСЂРѕС„С–Р»СЊ</h1>
+        <p className="text-gray-600">Р‘СѓРґСЊ Р»Р°СЃРєР°, СѓРІС–Р№РґС–С‚СЊ РґРѕ СЃРёСЃС‚РµРјРё.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold">РњРѕС— РѕР±СЂР°РЅС– РєРЅРёР¶РєРё</h1>
+
+      {isLoading ? (
+        <p>Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ...</p>
+      ) : error ? (
+        <p className="text-red-500">{error}</p>
+      ) : favorites.length === 0 ? (
+        <p className="text-gray-500">РЈ РІР°СЃ РїРѕРєРё РЅРµРјР°С” РѕР±СЂР°РЅРёС… РєРЅРёР¶РѕРє.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {favorites.map((book) => (
+            <BookCard key={book.id} book={book} onDelete={deleteBook} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\Sidebar.tsx ---
+"use client";
+
+import Link from "next/link";
+import { useAuth } from "@/hooks/useAuth";
+
+export default function Sidebar() {
+  const { isAuth, user } = useAuth();
+
+  if (!isAuth) return null;
+
+  return (
+    <aside className="w-64 h-screen bg-gray-900 text-white p-4 flex flex-col gap-4">
+      <div className="font-bold text-lg">рџ“љ Library</div>
+
+      <Link href="/books">Books</Link>
+      <Link href="/favorites">Favorites</Link>
+      <Link href="/profile">Profile</Link>
+
+      {user?.role === "ADMIN" && (
+        <Link href="/admin">Admin Panel</Link>
+      )}
+    </aside>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\books\BookCard.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import Link from "next/link";
+
+type Book = {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  cover: string;
+};
+
+export default function BookCard({
+  book,
+  onDelete,
+}: {
+  book: Book;
+  onDelete: (id: number) => void;
+}) {
+  const { user } = useAuth();
+
+  return (
+    <div className="bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
+      <Link href={`/books/${book.id}`}>
+        <img
+          src={book.cover}
+          alt={book.title}
+          className="h-56 w-full object-cover"
+        />
+      </Link>
+
+      <div className="p-4 space-y-1">
+        <h3 className="font-semibold leading-tight">{book.title}</h3>
+        <p className="text-sm text-gray-600">{book.author}</p>
+        <p className="text-xs text-gray-400">{book.year}</p>
+      </div>
+
+      {user?.role === "ADMIN" && (
+        <div className="border-t px-4 py-2 flex justify-between text-sm">
+          <button className="text-blue-600 hover:underline">вњЏпёЏ Edit</button>
+          <button
+            onClick={() => onDelete(book.id)}
+            className="text-red-600 hover:underline"
+          >
+            рџ—‘ Delete
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\books\BookFilters.tsx ---
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\books\BookList.tsx ---
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\books\layout.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+export default function BooksLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { user } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/auth/login");
+    }
+  }, [user, router]);
+
+  if (!user) {
+    return null;
+  }
+
+  return <>{children}</>;
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\layout\AppShell.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
+
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const { user, isLoading } = useAuth();
+
+  // вЏі РџРѕРєРё РІР°РЅС‚Р°Р¶РёС‚СЊСЃСЏ auth вЂ” РЅС–С‡РѕРіРѕ РЅРµ Р»Р°РјР°С”РјРѕ
+  if (isLoading) {
+    return <div className="min-h-screen" />;
+  }
+
+  // рџ”“ Р‘Р•Р— Р»РѕРіС–РЅСѓ:
+  // РїРѕРєР°Р·СѓС”РјРѕ СЃС‚РѕСЂС–РЅРєСѓ (РєР°С‚Р°Р»РѕРі, РєРЅРёРіР°, Р»РѕРіС–РЅ, СЂРµС”СЃС‚СЂР°С†С–СЏ)
+  // РђР›Р• Р±РµР· header С– sidebar
+  if (!user) {
+    return <>{children}</>;
+  }
+
+  // рџ”ђ Р— Р»РѕРіС–РЅРѕРј вЂ” РїРѕРІРЅРёР№ С–РЅС‚РµСЂС„РµР№СЃ
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <div className="flex flex-1">
+        <Sidebar />
+        <main className="flex-1 p-6 bg-gray-50">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\layout\Header.tsx ---
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import Link from "next/link";
+
+export default function Header() {
+  const { logout } = useAuth();
+
+  return (
+    <header className="h-14 bg-white border-b flex items-center justify-between px-6">
+      <Link href="/" className="font-bold text-lg">
+        Library
+      </Link>
+      <button
+        onClick={logout}
+        className="text-sm text-red-600 hover:underline"
+      >
+        Р’РёР№С‚Рё
+      </button>
+    </header>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\layout\LayoutShell.tsx ---
+"use client";
+import { useAuth } from "@/context/AuthContext";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
+
+export default function LayoutShell({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+
+  // РЇРєС‰Рѕ СЋР·РµСЂР° РЅРµРјР°С” вЂ” РїРѕРєР°Р·СѓС”РјРѕ С‚С–Р»СЊРєРё СЃС‚РѕСЂС–РЅРєСѓ РІС…РѕРґСѓ (Р±РµР· С…РµРґРµСЂСѓ С– СЃР°Р№РґР±Р°СЂСѓ)
+  if (!user) {
+    return <div className="min-h-screen">{children}</div>;
+  }
+
+  // РЇРєС‰Рѕ СЋР·РµСЂ С” вЂ” РїРѕРєР°Р·СѓС”РјРѕ РїРѕРІРЅРёР№ С–РЅС‚РµСЂС„РµР№СЃ
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <div className="flex flex-1">
+        <Sidebar />
+        <main className="flex-1 p-6 bg-gray-50">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\layout\Sidebar.tsx ---
+"use client";
+
+import Link from "next/link";
+import { LayoutGrid, User, Book } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+
+const baseLink =
+  "flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-100 transition";
+
+export default function Sidebar() {
+  const { user } = useAuth();
+
+  if (!user) return null;
+
+  return (
+    <aside className="w-64 border-r bg-white p-4 flex flex-col gap-4">
+      <div className="text-sm font-semibold text-gray-500">РќР°РІС–РіР°С†С–СЏ</div>
+
+      <Link href="/" className={baseLink}>
+        <LayoutGrid size={18} />
+        РљР°С‚Р°Р»РѕРі
+      </Link>
+
+      <Link href="/profile" className={baseLink}>
+        <User size={18} />
+        РџСЂРѕС„С–Р»СЊ
+      </Link>
+
+      {user.role === "ADMIN" && (
+        <Link href="/admin" className={baseLink}>
+          <Book size={18} />
+          РђРґРјС–РЅРєР°
+        </Link>
+      )}
+    </aside>
+  );
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\components\ui\Button.tsx ---
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\context\AuthContext.tsx ---
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+
+export type Role = "STUDENT" | "ADMIN";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+};
+
+type AuthContextType = {
+  user: User | null;
+  login: (email: string) => void;
+  register: (name: string, email: string) => void;
+  logout: () => void;
+};
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("user");
+    if (saved) {
+      setUser(JSON.parse(saved));
+    }
+  }, []);
+
+  const login = (email: string) => {
+    const mockUser: User = {
+      id: "1",
+      name: "Roman",
+      email,
+      role: "STUDENT",
+    };
+
+    setUser(mockUser);
+    localStorage.setItem("user", JSON.stringify(mockUser));
+  };
+
+  const register = (name: string, email: string) => {
+    const mockUser: User = {
+      id: Date.now().toString(),
+      name,
+      email,
+      role: "STUDENT",
+    };
+
+    setUser(mockUser);
+    localStorage.setItem("user", JSON.stringify(mockUser));
+  };
+
+  const logout = () => {
+    setUser(null);
+    localStorage.removeItem("user");
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+  return ctx;
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\data\books.ts ---
+import { Book } from "@/types/book";
+
+export const BOOKS: Book[] = [
+  {
+    id: 1,
+    title: "Clean Code",
+    author: "Robert Martin",
+    year: 2008,
+    description: "A handbook of agile software craftsmanship",
+    tags: ["Programming"],
+  },
+  {
+    id: 2,
+    title: "The Hobbit",
+    author: "J.R.R. Tolkien",
+    year: 1937,
+    description: "Fantasy novel",
+    tags: ["Fantasy"],
+  },
+];
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\hooks\useBooks.ts ---
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { getBooks } from "@/services/books.service";
+
+export function useBooks(filters?: {
+  search?: string;
+  category?: string;
+}) {
+  return useQuery({
+    queryKey: ["books", filters],
+    queryFn: () => getBooks(filters),
+  });
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\lib\api.ts ---
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "http://localhost:3000",
+  withCredentials: true,
+});
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\lib\auth.ts ---
+import { redirect } from "next/navigation";
+import { User } from "@/types/user";
+
+export function requireAuth(user: User | null) {
+  if (!user) redirect("/auth/login");
+}
+
+export function requireAdmin(user: User | null) {
+  if (!user || user.role !== "ADMIN") redirect("/");
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\lib\axios.ts ---
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api",
+  withCredentials: true,
+});
+
+export default api;
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\lib\queryClient.ts ---
+import { QueryClient } from "@tanstack/react-query";
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // Р”Р°РЅС– РІРІР°Р¶Р°СЋС‚СЊСЃСЏ СЃРІС–Р¶РёРјРё 5 С…РІРёР»РёРЅ
+      retry: 1, // РЎРїСЂРѕР±СѓРІР°С‚Рё С‰Рµ СЂР°Р· Сѓ СЂР°Р·С– РїРѕРјРёР»РєРё
+    },
+  },
+});
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\lib\useRole.ts ---
+"use client";
+import { useState } from "react";
+
+export type Role = "student" | "admin";
+
+export function useRole() {
+  const [role, setRole] = useState<Role>("student");
+  return { role, setRole };
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\mocks\books.ts ---
+export type Book = {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  category: string;
+  description?: string;
+  coverUrl?: string;
+  tags?: string[];
+  type: "FILE" | "LINK";
+};
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\services\api.ts ---
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\services\auth.service.ts ---
+import api from "@/lib/axios";
+
+export type User = {
+  id: string;
+  fullName: string;
+  email: string;
+  role: "STUDENT" | "ADMIN" | "LIBRARIAN";
+};
+
+export const getMe = async (): Promise<User> => {
+  const { data } = await api.get("/users/me");
+  return data;
+};
+
+export const login = async (payload: { email: string; password: string }) => {
+  const { data } = await api.post("/auth/signin", payload);
+  return data;
+};
+
+export const register = async (payload: {
+  fullName: string;
+  email: string;
+  password: string;
+}) => {
+  const { data } = await api.post("/auth/signup", payload);
+  return data;
+};
+
+export const logout = async () => {
+  await api.post("/auth/logout");
+};
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\services\books.service.ts ---
+import axios from "axios";
+import { Book } from "@/types/book";
+
+const api = axios.create({
+  baseURL: "http://localhost:3000", // вљ пёЏ Р·РјС–РЅРё СЏРєС‰Рѕ Р±РµРєРµРЅРґ РЅР° С–РЅС€РѕРјСѓ РїРѕСЂС‚Сѓ
+  withCredentials: true,
+});
+
+/* РћС‚СЂРёРјР°С‚Рё РєР°С‚Р°Р»РѕРі */
+export async function getBooks(params?: {
+  search?: string;
+  category?: string;
+}) {
+  const { data } = await api.post("/books/catalog", params ?? {});
+  
+  // Handle different response shapes: array directly, or object with books/data/items/results
+  if (Array.isArray(data)) {
+    return data as Book[];
+  }
+  
+  // Try common response property names
+  if (data?.books && Array.isArray(data.books)) {
+    return data.books as Book[];
+  }
+  if (data?.data && Array.isArray(data.data)) {
+    return data.data as Book[];
+  }
+  if (data?.items && Array.isArray(data.items)) {
+    return data.items as Book[];
+  }
+  if (data?.results && Array.isArray(data.results)) {
+    return data.results as Book[];
+  }
+  
+  // Fallback: return empty array if structure is unexpected
+  console.warn("Unexpected books API response shape:", data);
+  return [] as Book[];
+}
+
+/* РћС‚СЂРёРјР°С‚Рё РєРЅРёРіСѓ Р·Р° ID */
+export async function getBookById(id: number) {
+  const { data } = await api.get<Book>(`/books/${id}`);
+  return data;
+}
+
+/* РЎС‚РІРѕСЂРёС‚Рё РєРЅРёРіСѓ */
+export async function createBook(payload: Partial<Book>) {
+  const { data } = await api.post("/admin/books", payload);
+  return data;
+}
+
+/* Р’РёРґР°Р»РёС‚Рё РєРЅРёРіСѓ */
+export async function deleteBook(id: number) {
+  const { data } = await api.delete(`/admin/books/${id}`);
+  return data;
+}
+
+/* Р”РѕРґР°С‚Рё РґРѕ РѕР±СЂР°РЅРѕРіРѕ */
+export async function addToFavorites(bookId: number) {
+  const { data } = await api.post(`/favorites/${bookId}`);
+  return data;
+}
+
+/* Р’РёРґР°Р»РёС‚Рё Р· РѕР±СЂР°РЅРѕРіРѕ */
+export async function removeFromFavorites(bookId: number) {
+  const { data } = await api.delete(`/favorites/${bookId}`);
+  return data;
+}
+
+/* РћС‚СЂРёРјР°С‚Рё СЃРїРёСЃРѕРє РѕР±СЂР°РЅРёС… РєРЅРёРі */
+export async function getFavoriteBooks() {
+  const { data } = await api.get("/favorites");
+  
+  // Handle different response shapes: array directly, or object with books/data/items/results
+  if (Array.isArray(data)) {
+    return data as Book[];
+  }
+  
+  // Try common response property names
+  if (data?.books && Array.isArray(data.books)) {
+    return data.books as Book[];
+  }
+  if (data?.data && Array.isArray(data.data)) {
+    return data.data as Book[];
+  }
+  if (data?.items && Array.isArray(data.items)) {
+    return data.items as Book[];
+  }
+  if (data?.results && Array.isArray(data.results)) {
+    return data.results as Book[];
+  }
+  
+  // Fallback: return empty array if structure is unexpected
+  console.warn("Unexpected favorites API response shape:", data);
+  return [] as Book[];
+}
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\types\book.ts ---
+export type Book = {
+  id: number;
+  title: string;
+  author: string;
+  year: number;
+  description: string;
+  tags: string[];
+  cover?: string;
+};
+
+
+--- FILE: C:\Users\roman\Downloads\library-frontend\src\types\user.ts ---
+export type Role = "STUDENT" | "ADMIN";
+
+export type User = {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+};
+
+
